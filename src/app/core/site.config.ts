@@ -32,6 +32,7 @@ export interface NavLink {
 }
 
 export const MAIN_NAV: NavLink[] = [
+  { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
   ...(FLAGS.showWork ? [{ label: 'Work', path: '/work' }] : []),
   { label: 'Process', path: '/process' },

@@ -4,7 +4,7 @@
 
     <nav class="hdr__nav" aria-label="Main">
       @for (link of nav; track link.path) {
-        <a [routerLink]="link.path" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: false }">{{ link.label }}</a>
+        <a [routerLink]="link.path" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: link.path === '/' }">{{ link.label }}</a>
       }
     </nav>
 

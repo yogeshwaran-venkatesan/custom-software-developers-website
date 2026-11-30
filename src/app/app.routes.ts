@@ -69,7 +69,7 @@ export const routes: Routes = [
   ...CITY_PAGES.map((c) => ({
     path: 'software-company-' + c.slug, loadComponent: cityPage,
     title: `Software Company in ${c.city} | Websites, Apps, ERP & AI | Menvexa`,
-    data: { city: c.slug, description: `Looking for a software company in ${c.city}? Menvexa Tech Solutions builds custom websites, mobile apps, billing & ERP software and AI agents for ${c.city} businesses. You own 100% of the code.` },
+    data: { city: c.slug, description: `Software company in ${c.city}: Menvexa Tech Solutions builds every kind of software for every business: websites, Android & iOS apps, billing & ERP, and AI-integrated solutions. You own 100% of the code.` },
   })),
   // Prerendered as /404 and copied to 404.html by scripts/postbuild.mjs, so the host returns it with a 404 status.
   {

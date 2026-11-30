@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { SeoService } from '../../core/seo.service';
 import { SERVICES, SITE } from '../../core/site.config';
-import { CITY_PAGES, cityPath } from '../../core/locations.data';
+import { ALL_BUSINESSES, ALL_SOFTWARE, POPULAR_SOFTWARE, CITY_PAGES, cityPath } from '../../core/locations.data';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { CtaBand } from '../../shared/cta-band/cta-band';
 import { Faq } from '../../shared/faq/faq';
@@ -16,7 +16,7 @@ import { Faq } from '../../shared/faq/faq';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let c = page();
-    <app-page-hero [kicker]="'Software company · ' + c.city + ', ' + c.district + ' district'"
+    <app-page-hero [kicker]="c.kicker ?? 'Software company · ' + c.city + ', ' + c.region"
       [title]="'Software company in ' + c.city" [intro]="c.intro">
       <a class="btn btn--accent" routerLink="/contact">Discuss your project</a>
       <a class="btn btn--ghost" routerLink="/services">See all services</a>
@@ -36,6 +36,26 @@ import { Faq } from '../../shared/faq/faq';
           <li><span class="mono">{{ (n + 1).toString().padStart(2, '0') }}</span><h3>{{ u.title }}</h3><p>{{ u.body }}</p></li>
         }
       </ul>
+    </section>
+
+    <section class="all" aria-labelledby="all-title">
+      <div class="all__head">
+        <h2 id="all-title">Every kind of software, for every {{ c.city }} business</h2>
+        <p>Whatever your business and whatever you need, we design and build it from scratch: websites, mobile apps, business software and AI-integrated technology.</p>
+      </div>
+      <ul class="sw">
+        @for (w of software; track w.title) {
+          <li><h3>{{ w.title }}</h3><p>{{ w.items }}</p></li>
+        }
+      </ul>
+      <div class="biz">
+        <span class="mono">For every business</span>
+        <ul>@for (b of businesses; track b) { <li>{{ b }}</li> }</ul>
+      </div>
+      <div class="biz pop">
+        <h3 class="mono">Popular software we build in {{ c.city }}</h3>
+        <ul>@for (b of popular; track b) { <li>{{ b }}</li> }</ul>
+      </div>
     </section>
 
     <section class="why" aria-labelledby="why-title">
@@ -83,6 +103,20 @@ import { Faq } from '../../shared/faq/faq';
       .mono { color: var(--c-accent-h); }
       h3 { font-size: 1.25rem; margin: 18px 0 8px; }
       p { color: var(--c-ink-2); font-size: 15px; } }
+    .all { background: var(--c-card); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); padding: clamp(56px, 7vw, 96px) var(--pad-x); margin-bottom: clamp(56px, 7vw, 96px);
+      .all__head { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 16px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: 32px;
+        p { color: var(--c-ink-2); font-size: 1.05rem; max-width: 60ch; } } }
+    .sw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+      li { background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 18px; padding: 22px; border-top: 2px solid var(--c-accent); }
+      h3 { font-size: 1.05rem; margin-bottom: 8px; }
+      p { color: var(--c-ink-2); font-size: 14px; line-height: 1.55; } }
+    .biz { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center;
+      .mono { color: var(--c-ink-2); }
+      ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+      li { font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-ink); } }
+    .pop { padding-top: 24px; border-top: 1px solid var(--c-line);
+      h3.mono { width: 100%; font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); }
+      li { background: var(--c-bg); font-size: 13.5px; } }
     .why { background: var(--c-alab); padding: 0 var(--pad-x) clamp(56px, 7vw, 96px); display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 24px clamp(32px, 6vw, 96px);
       ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
       li { padding: 16px 0 16px 30px; border-bottom: 1px solid var(--c-line); position: relative; color: var(--c-ink-2);
@@ -97,7 +131,9 @@ import { Faq } from '../../shared/faq/faq';
         &:hover { border-color: var(--c-accent); } } }
     .svc a { padding-left: 6px; }
     .svc b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-char); color: var(--c-accent); font: 800 14px var(--f-disp); }
-    @media (max-width: 1023px) { .lc, .why { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1279px) { .sw { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1023px) { .lc, .why, .all .all__head { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .sw { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .sw { grid-template-columns: 1fr; } }
   `,
 })
 export class CityPage {
@@ -106,6 +142,9 @@ export class CityPage {
   protected readonly nearby = computed(() => this.page().nearby.map((s) => CITY_PAGES.find((c) => c.slug === s)!).filter(Boolean));
   protected readonly ctaTitle = computed(() => `Let's build for your ${this.page().city} business`);
   protected readonly services = SERVICES;
+  protected readonly software = ALL_SOFTWARE;
+  protected readonly businesses = ALL_BUSINESSES;
+  protected readonly popular = POPULAR_SOFTWARE;
   protected readonly path = cityPath;
 
   constructor() {
@@ -114,7 +153,9 @@ export class CityPage {
     effect(() => {
       const c = this.page();
       const url = SITE.siteUrl + cityPath(c.slug);
-      const place = { '@type': 'City', name: c.city, alternateName: c.alt, containedInPlace: { '@type': 'AdministrativeArea', name: c.district + ' district, Tamil Nadu' } };
+      const place = c.placeType === 'State'
+        ? { '@type': 'State', name: c.city, containsPlace: c.alt.map((name) => ({ '@type': 'City', name })) }
+        : { '@type': 'City', name: c.city, alternateName: c.alt, containedInPlace: { '@type': 'AdministrativeArea', name: c.region } };
       seo.setJsonLd('city', {
         '@context': 'https://schema.org',
         '@graph': [

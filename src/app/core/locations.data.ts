@@ -15,7 +15,12 @@ export interface CityPage {
   city: string;
   /** Other spellings people search with (shown in the copy, and in JSON-LD alternateName). */
   alt: string[];
-  district: string;
+  /** Region label, e.g. "Sivaganga district, Tamil Nadu" (JSON-LD containedInPlace). */
+  region: string;
+  /** City (default) or State (e.g. the Kerala page). */
+  placeType?: 'City' | 'State';
+  /** Optional hero kicker override. */
+  kicker?: string;
   /** Hero intro, 1-2 sentences. */
   intro: string;
   /** Short paragraph about local business types (general knowledge, no client claims). */
@@ -26,7 +31,38 @@ export interface CityPage {
   nearby: string[];
 }
 
+/** Shown on every city page: we build any kind of software, for any business. */
+export const ALL_BUSINESSES = [
+  'Retail & wholesale shops', 'Jewellery & textiles', 'Hotels & restaurants', 'Hospitals, clinics & labs', 'Schools, colleges & coaching',
+  'Manufacturing & mills', 'Construction & interiors', 'Transport & logistics', 'Real estate', 'Finance, chit & savings schemes',
+  'Service businesses', 'Startups & new products',
+];
+
+/** "Popular software we build": specific products people search for (long-tail), shown as chips on every city page. */
+export const POPULAR_SOFTWARE = [
+  'Billing & POS software', 'GST invoicing software', 'Inventory & stock software', 'ERP software', 'CRM software', 'HR, attendance & payroll',
+  'Accounting software', 'Jewellery shop software', 'Gold loan software', 'Chit fund & savings scheme software', 'Textile shop software',
+  'Restaurant billing & ordering', 'Hotel & resort booking system', 'Hospital & clinic management', 'Lab & diagnostic software',
+  'School & college management', 'Coaching centre software', 'Construction & interior project software', 'Real estate CRM',
+  'Transport & fleet tracking', 'Delivery & logistics app', 'E-commerce website & app', 'Booking & appointment app',
+  'Customer loyalty app', 'Dealer & distributor portal', 'Manufacturing & production ERP', 'Warehouse management',
+  'E-learning platform', 'Event & ticket booking', 'Service & AMC tracking', 'AI chatbot for website & WhatsApp',
+  'AI voice receptionist', 'AI payment-reminder caller', 'AI document reader & automation', 'Custom SaaS product', 'Any custom software you need',
+];
+
+export const ALL_SOFTWARE: { title: string; items: string }[] = [
+  { title: 'Websites & online stores', items: 'Business websites, landing pages, e-commerce stores, booking sites, all SEO-ready and fast.' },
+  { title: 'Mobile apps (Android & iOS)', items: 'Customer apps, staff and field apps, ordering, booking and delivery apps, offline-ready apps.' },
+  { title: 'Business software', items: 'Billing & GST invoicing, inventory, ERP, CRM, HR & payroll, accounts, multi-branch dashboards, portals.' },
+  { title: 'AI-integrated technology', items: 'AI chatbots, AI voice receptionists, payment-reminder callers, document reading and workflow automation, added to new or existing software.' },
+  { title: 'SaaS & cloud products', items: 'Multi-user SaaS products, cloud hosting, automation and integrations with payments, WhatsApp, SMS and other tools.' },
+];
+
 const commonFaqs = (city: string) => [
+  {
+    q: `What kind of software can you build for a ${city} business?`,
+    a: 'Any kind, for any business: websites and online stores, Android and iOS apps, billing, inventory, ERP and CRM software, and AI-integrated tools such as chatbots, voice agents and automated reminders. If you can describe the problem, we can build software for it.',
+  },
   {
     q: `Do you need to meet in person to build software for a ${city} business?`,
     a: 'No. Most projects run over phone calls, WhatsApp and screen-share. You see a working build every week on your own phone or browser, and give feedback the same way.',
@@ -42,7 +78,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'karaikudi',
     city: 'Karaikudi',
     alt: ['Karaikkudi', 'Chettinad'],
-    district: 'Sivaganga',
+    region: 'Sivaganga district, Tamil Nadu',
     intro:
       'Menvexa Tech Solutions builds custom websites, mobile apps, billing and ERP software and AI voice agents for businesses in Karaikudi and across the Chettinad region.',
     local:
@@ -66,7 +102,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'madurai',
     city: 'Madurai',
     alt: ['Madura'],
-    district: 'Madurai',
+    region: 'Madurai district, Tamil Nadu',
     intro:
       'Custom software for Madurai businesses: websites and online stores, iOS and Android apps, billing and ERP systems, and AI agents that answer calls and send reminders.',
     local:
@@ -90,7 +126,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'trichy',
     city: 'Trichy',
     alt: ['Tiruchirappalli', 'Tiruchi', 'Trichinopoly'],
-    district: 'Tiruchirappalli',
+    region: 'Tiruchirappalli district, Tamil Nadu',
     intro:
       'Menvexa Tech Solutions is a custom software team for Trichy (Tiruchirappalli) businesses: websites, mobile apps, ERP and billing systems, SaaS products and AI agents.',
     local:
@@ -114,7 +150,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'singampunari',
     city: 'Singampunari',
     alt: ['Singampuneri', 'Singampunari, Sivaganga'],
-    district: 'Sivaganga',
+    region: 'Sivaganga district, Tamil Nadu',
     intro:
       'Websites, billing software and simple apps for shops and businesses in Singampunari, built by Menvexa Tech Solutions, a software team serving Sivaganga district.',
     local:
@@ -138,7 +174,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'dindigul',
     city: 'Dindigul',
     alt: ['Thindukkal'],
-    district: 'Dindigul',
+    region: 'Dindigul district, Tamil Nadu',
     intro:
       'Custom software for Dindigul businesses: billing and inventory systems, ERP for manufacturers, websites, mobile apps and AI agents, with full source-code ownership.',
     local:
@@ -157,6 +193,132 @@ export const CITY_PAGES: CityPage[] = [
       ...commonFaqs('Dindigul'),
     ],
     nearby: ['madurai', 'trichy', 'karaikudi'],
+  },
+  {
+    slug: 'chennai',
+    city: 'Chennai',
+    alt: ['Madras'],
+    region: 'Chennai district, Tamil Nadu',
+    intro:
+      'Menvexa Tech Solutions builds custom software for Chennai businesses and startups: websites and online stores, Android and iOS apps, ERP, billing and CRM systems, SaaS products and AI-integrated solutions.',
+    local:
+      'Chennai has every kind of business: startups and IT services along OMR, automobile and component manufacturers around Sriperumbudur and Ambattur, hospitals and diagnostic chains, colleges and coaching institutes, retail and textile showrooms in T. Nagar, logistics firms near the port, and thousands of restaurants and service businesses. Many need software that fits their own process instead of a generic tool with monthly fees.',
+    useCases: [
+      { title: 'SaaS MVPs for startups', body: 'Turn an idea into a working multi-user product with logins, payments and admin panel, with the full code in your name.' },
+      { title: 'Manufacturing & supplier ERP', body: 'Purchase, production, quality, dispatch and invoicing for component makers and their vendors.' },
+      { title: 'Hospital, clinic & lab systems', body: 'Appointments, patient records, billing, report delivery on WhatsApp and AI reminder calls.' },
+      { title: 'Retail, showroom & e-commerce', body: 'Multi-branch billing and stock, plus an online store and app that share the same inventory.' },
+    ],
+    faqs: [
+      {
+        q: 'Do you build software for companies in Chennai?',
+        a: 'Yes. We build websites, mobile apps, ERP and billing software, SaaS products and AI tools for Chennai businesses and startups, working over calls, WhatsApp and screen-share with weekly builds.',
+      },
+      ...commonFaqs('Chennai'),
+    ],
+    nearby: ['coimbatore', 'trichy', 'kerala'],
+  },
+  {
+    slug: 'coimbatore',
+    city: 'Coimbatore',
+    alt: ['Kovai'],
+    region: 'Coimbatore district, Tamil Nadu',
+    intro:
+      'Custom software for Coimbatore (Kovai) businesses: ERP for mills and manufacturers, billing and inventory, websites and online stores, mobile apps and AI-integrated solutions.',
+    local:
+      'Coimbatore is a manufacturing city: textile and spinning mills, pump and motor makers, foundries and engineering units, with knitwear exporters in nearby Tiruppur. It also has large hospitals, colleges, jewellery and textile retail. Production tracking, dealer orders, job work and dispatch are where custom software pays for itself fastest here.',
+    useCases: [
+      { title: 'Mill & factory ERP', body: 'Raw material, production batches, job work, quality, finished stock and dispatch in one system.' },
+      { title: 'Dealer & distributor portal', body: 'Dealers place orders, see price lists and stock, track dispatch and download invoices themselves.' },
+      { title: 'Service & warranty tracking', body: 'Track installations, AMC visits, spare parts and service engineers for pumps, motors and machines.' },
+      { title: 'Export & order management', body: 'Buyer orders, samples, production status and shipment documents for knitwear and textile exporters.' },
+    ],
+    faqs: [
+      {
+        q: 'Do you build ERP and software for Coimbatore manufacturers?',
+        a: 'Yes. We build custom ERP, billing, dealer portals and mobile apps for Coimbatore and Tiruppur mills, manufacturers and traders, shaped around how your factory already works.',
+      },
+      ...commonFaqs('Coimbatore'),
+    ],
+    nearby: ['kerala', 'chennai', 'dindigul'],
+  },
+  {
+    slug: 'kerala',
+    city: 'Kerala',
+    alt: ['Kochi', 'Cochin', 'Kakkanad', 'Ernakulam', 'Thiruvananthapuram', 'Trivandrum', 'Kozhikode', 'Calicut', 'Thrissur'],
+    region: 'Kerala',
+    placeType: 'State',
+    kicker: 'Software company · Kochi, Kakkanad, Trivandrum, Kozhikode, Thrissur & all of Kerala',
+    intro:
+      'Menvexa Tech Solutions builds custom software for businesses across Kerala, from Kochi and Kakkanad to Thiruvananthapuram, Kozhikode and Thrissur: websites, mobile apps, ERP and billing software, and AI-integrated solutions.',
+    local:
+      'Kerala businesses range from resorts, homestays and houseboats to hospitals and Ayurveda centres, spice and seafood exporters, jewellery and gold-loan firms, textile and furniture showrooms, interior designers, schools, gyms and businesses run by NRI families in the Gulf. Many need software that works across branches, in English and Malayalam, and that owners can check from abroad.',
+    useCases: [
+      { title: 'Resort, homestay & tour booking', body: 'Direct-booking websites and apps with room calendars, packages and WhatsApp enquiries, so you pay less commission.' },
+      { title: 'Hospital & Ayurveda centre software', body: 'Appointments, treatment packages, patient records, billing and reminder calls.' },
+      { title: 'Gold loan & finance software', body: 'Loans, pledged items, interest, renewals, auctions and due reminders, for one branch or many.' },
+      { title: 'Owner dashboards for NRI owners', body: 'Sales, stock and staff reports from every branch on your phone, wherever you are.' },
+    ],
+    faqs: [
+      {
+        q: 'Do you build software for businesses in Kochi and the rest of Kerala?',
+        a: 'Yes. We work with businesses in Kochi, Kakkanad, Thiruvananthapuram, Kozhikode, Thrissur and across Kerala on websites, mobile apps, ERP, billing and AI solutions.',
+      },
+      {
+        q: 'Can the software be in Malayalam?',
+        a: 'Yes. Websites and apps can be built in English and Malayalam (and Tamil), with a language switch for your customers or staff.',
+      },
+      ...commonFaqs('Kerala'),
+    ],
+    nearby: ['coimbatore', 'madurai', 'chennai'],
+  },
+  {
+    slug: 'sivaganga',
+    city: 'Sivaganga',
+    alt: ['Sivagangai', 'Sivagangai district'],
+    region: 'Sivaganga district, Tamil Nadu',
+    intro:
+      'Menvexa Tech Solutions is a software team serving Sivaganga (Sivagangai) town and district: websites, mobile apps, billing and inventory software, ERP and AI-integrated solutions for local businesses.',
+    local:
+      'Sivaganga is a district headquarters town with shops and wholesale traders, schools and colleges, hospitals and clinics, agri and paddy trade, contractors and small industries. Most of them need simple, reliable software: billing that works on a phone, records that do not get lost, and reminders that get payments in on time.',
+    useCases: [
+      { title: 'Shop billing & stock', body: 'GST billing at the counter, stock alerts and a daily sales summary on your phone.' },
+      { title: 'School & college management', body: 'Admissions, fee collection, attendance, marks and parent messages in one app.' },
+      { title: 'Contractor & project tracking', body: 'Track sites, materials, labour, bills and payments for each project.' },
+      { title: 'Dues reminders by AI call or WhatsApp', body: 'Automatic reminders for pending payments, with every reply logged for you.' },
+    ],
+    faqs: [
+      {
+        q: 'Is there a software company in Sivaganga?',
+        a: 'Yes. Menvexa Tech Solutions is a registered MSME (Udyam) software team serving Sivaganga town and the whole district, including Karaikudi, Devakottai, Singampunari, Manamadurai and Ilayangudi.',
+      },
+      ...commonFaqs('Sivaganga'),
+    ],
+    nearby: ['karaikudi', 'singampunari', 'madurai'],
+  },
+  {
+    slug: 'pudukkottai',
+    city: 'Pudukkottai',
+    alt: ['Pudukottai', 'Pudukotai'],
+    region: 'Pudukkottai district, Tamil Nadu',
+    intro:
+      'Custom software for Pudukkottai businesses: websites, Android and iOS apps, billing and inventory software, ERP and AI-integrated solutions, built by Menvexa Tech Solutions.',
+    local:
+      'Pudukkottai has jewellery and textile shops, rice mills, cashew and agri traders, granite and quarry businesses, seafood trade along the coast, schools, colleges and clinics, and many families with members working in the Gulf. They need billing and stock control, trade accounts, and apps that let owners and family members check the business from anywhere.',
+    useCases: [
+      { title: 'Jewellery & textile shop software', body: 'Billing, stock by weight or piece, customer savings schemes and old-gold exchange records.' },
+      { title: 'Mill & trade accounts', body: 'Purchases, sales, stock, party ledgers and lorry dispatch for rice mills and cashew and agri traders.' },
+      { title: 'Owner app for families abroad', body: 'Daily sales, stock and cash reports from your shop on your phone, even from the Gulf.' },
+      { title: 'Website & Google presence', body: 'A fast website and local SEO so customers in and around Pudukkottai find and call you.' },
+    ],
+    faqs: [
+      {
+        q: 'Do you build software for businesses in Pudukkottai?',
+        a: 'Yes. We build websites, mobile apps, billing, inventory and ERP software and AI tools for Pudukkottai businesses, including Aranthangi, Alangudi and Thirumayam.',
+      },
+      ...commonFaqs('Pudukkottai'),
+    ],
+    nearby: ['karaikudi', 'trichy', 'sivaganga'],
   },
 ];
 
