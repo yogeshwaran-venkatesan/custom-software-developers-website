@@ -17,7 +17,7 @@
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(48% 55% at 78% 45%, rgba(242, 163, 58, .22), transparent 70%),
+    radial-gradient(48% 55% at 78% 45%, rgba(245, 181, 58, .22), transparent 70%),
     linear-gradient(90deg, rgba(13, 12, 11, .96) 0%, rgba(13, 12, 11, .82) 45%, rgba(13, 12, 11, .7) 100%),
     linear-gradient(0deg, var(--c-bg) 0%, transparent 30%);
 }
@@ -64,7 +64,7 @@
 /* Blinking block cursor (terminal line). */
 .caret {
   display: inline-block; width: .09em; height: .74em; margin-left: .05em; vertical-align: -.04em;
-  background: var(--c-accent); box-shadow: 0 0 .18em rgba(242, 163, 58, .55); animation: blink 1s steps(1) infinite;
+  background: var(--c-accent); box-shadow: 0 0 .18em rgba(245, 181, 58, .55); animation: blink 1s steps(1) infinite;
 }
 .caret--still { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }

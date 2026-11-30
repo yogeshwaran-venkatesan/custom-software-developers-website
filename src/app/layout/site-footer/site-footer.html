@@ -32,6 +32,15 @@
     </div>
   </div>
 
+  <nav class="ft__areas" aria-label="Areas we serve">
+    <h2 class="mono">Software company in</h2>
+    <ul>
+      @for (c of cities; track c.slug) {
+        <li><a [routerLink]="cityPath(c.slug)">{{ c.city }}</a></li>
+      }
+    </ul>
+  </nav>
+
   <app-signature-line class="ft__name" scope="footer" [hollow]="true" />
 
   <div class="ft__legal">

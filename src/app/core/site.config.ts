@@ -1,12 +1,14 @@
 /** Single source of truth for brand, contact and navigation. Edit here, not in templates. */
 export const SITE = {
-  name: 'Custom Software Developers',
+  name: 'Menvexa Tech Solutions',
+  /** Descriptor kept next to the brand (SEO + the W A M E S signature line). */
+  descriptor: 'Custom Software Developers',
   shortTagline: 'You focus on growth. We handle the code.',
   /** Slogan under the header logo (hidden on small phones). */
   slogan: 'Build now. Grow forever.',
   /** Promise line under the footer logo (written in site-footer.html with "we can build it." in amber; keep both in sync). */
   footerSlogan: 'If you can imagine it, we can build it.',
-  email: 'customsoftwaredevlopers@gmail.com',
+  email: 'menvexatechsolutions@gmail.com',
   /**
    * WhatsApp number in international format, digits only (e.g. '919876543210').
    * While empty, WhatsApp buttons are hidden everywhere.

@@ -24,7 +24,7 @@
 
 ## What it is
 The marketing site for **Custom Software Developers**: custom websites, AI apps and voice agents, iOS/Android apps, ERP/billing web apps and SaaS.
-Enquiries via the contact page (Live Project Scope Receipt), email **customsoftwaredevlopers@gmail.com** (spelling without the second "e" is correct)
+Brand: **Menvexa Tech Solutions** (renamed 30 Nov 2026 from "Custom Software Developers", which stays as the descriptor / JSON-LD alternateName and the W A M E S signature line). Domain stays customsoftwaredevelopers.in for now (menvexa domain + 301 later). Enquiries via the contact page (Live Project Scope Receipt), email **menvexatechsolutions@gmail.com** (old: customsoftwaredevlopers@gmail.com)
 and WhatsApp (hidden until a number is set).
 
 ## Stack
@@ -38,14 +38,14 @@ and WhatsApp (hidden until a number is set).
 ## Structure
 ```
 src/styles.scss                    design tokens (:root), base, .btn (--accent/--ghost/--wa/--sm), .card-dark, .section, .h-sec
-src/app/core/site.config.ts        SITE (name, shortTagline, slogan, footerSlogan, email, whatsappNumber, registration, siteUrl), FLAGS (showWork),
+src/app/core/site.config.ts        SITE (name, descriptor, shortTagline, slogan, footerSlogan, email, whatsappNumber, registration, siteUrl), FLAGS (showWork),
                                    MAIN_NAV, PRODUCT_LINK (Seettu Pro, footer only), services, legal links. Edit brand/contact data HERE only.
 src/app/core/seo.service.ts        title/description, canonical, robots, OG/Twitter (og-image.jpg), JSON-LD per route (from route data)
 src/app/core/services.data.ts      the 5 services (letter, name, short, path, headline, summary, connects, deliverables, stack)
 src/app/core/motion.service.ts     lazy GSAP + ScrollTrigger + Lenis (browser only); reduced motion (OS setting only) = no Lenis
 src/app/app.routes.ts              all routes + title + SEO data (15 prerendered incl. /404)
 src/app/app.ts                     shell: skip link, header, <main>, footer, mobile bar
-src/app/shared/brand-logo/         {/C} mark (public/img/logo-mark.svg: espresso tile, silver brace, amber slash, white C) + wordmark with W A M E S
+src/app/shared/brand-logo/         Menvexa M mark (public/img/logo-mark.webp/.png, cropped from the owner's logo) + wordmark: "MENVEXA" in a gold metallic gradient with soft glow, "TECH SOLUTIONS" in bright silver #E9E6E1
                                    in the accent; optional [slogan] line (header passes SITE.slogan)
 src/app/shared/signature-line/     "CUSTOM SOFTWARE DEVELOPERS" (solid, or [hollow]=true for outlined), only W A M E S in the accent, font fitted to full width.
                                    Accent letters carry data-sig + data-sig-scope (hero|footer) so the services arc can lift them out
@@ -80,7 +80,8 @@ src/app/pages/home/                hero: toned-down photo bg, kicker pill, "You 
   sections/products/       Seettu Pro showcase, used on /products/seettu-pro only.
   (unused now: hero-scene/ (Three.js), quote-builder/, shared/hollow-name/ — safe to delete)
 src/app/shared/page-hero/, cta-band/, faq/  inner-page building blocks (dark theme)
-src/app/pages/...                  services, service-detail (W A M E S + saas), work, seettu, process, about, contact, legal, not-found
+src/app/pages/...                  services, service-detail (W A M E S + saas), city (local SEO), work, seettu, process, about, contact, legal, not-found
+src/app/core/locations.data.ts     CITY_PAGES: one entry per /software-company-<slug> page (intro, local businesses, 4 use cases, FAQs, nearby links)
 src/app/pages/about/about-page.ts  hero "A small team. Serious experience." (5+ years, ERP, plugins on latest versions, AI agents) → "Built by developers who have done this before" + 4 highlight cards (HIGHLIGHTS) → "What we do best" list of 5 (STRENGTHS, generic: no industries or named integrations, by owner request) → How we think → Stack (+ current-versions note) → details strip
 public/img/                        photos, Seettu Pro images, logo files, og-image.jpg (share image)
 public/sitemap.xml, robots.txt     13 URLs on https://customsoftwaredevelopers.in (no /work, no /404)
@@ -130,7 +131,10 @@ git add . && git commit -m "..." && git push    # deploy (Cloudflare rebuilds fr
 - Google Search Console: Domain property customsoftwaredevelopers.in verified (26 Nov 2026) via Cloudflare auto TXT record `google-site-verification=...` (never delete it). Sitemap https://customsoftwaredevelopers.in/sitemap.xml submitted: Success, 13 pages.
 - SeoService: per-route title/description, canonical, robots, Open Graph + Twitter card (og-image.jpg 1200x630), og:locale en_IN.
 - JSON-LD: ProfessionalService + WebSite (site-wide); FAQPage (shared faq component); Service + BreadcrumbList (service detail). Page-level blocks are cleared on NavigationStart.
-- index.html: lang en-IN, theme-color, SVG + ico favicons. sitemap.xml / robots.txt use https://customsoftwaredevelopers.in (final domain).
+- index.html: lang en-IN, theme-color, PNG + ico favicons. sitemap.xml / robots.txt use https://customsoftwaredevelopers.in (final domain).
+- Local SEO (30 Nov 2026): city pages /software-company-karaikudi, -madurai, -trichy, -singampunari, -dindigul (CityPage + core/locations.data.ts). Each has unique copy (local business types, use cases, city FAQs → FAQPage), Service JSON-LD with areaServed City + BreadcrumbList, cross-links to nearby cities, footer row "Software company in …". Titles: "Software Company in <City> | Websites, Apps, ERP & AI | Menvexa". Home title now "Menvexa Tech Solutions | Software Company in Tamil Nadu & Kerala: …".
+  Rules: service-area business (owner works from home), so never add a street address, fake office, clients or stats to these pages. ORG_LD areaServed lists the Google Business Profile service-area cities; keep both in sync. To add a city: add it to CITY_PAGES, add the URL to public/sitemap.xml (routes and footer pick it up automatically), and add the city to the Business Profile service areas.
+  Map-pack ranking ("software company near me" / in a city) comes mainly from the Google Business Profile (category, service areas, reviews, photos, posts), not the website. The city pages target the normal (organic) results.
 
 ## Performance
 - Incremental hydration (`provideClientHydration(withIncrementalHydration())`). Home: hero panel and services arc `hydrate on idle`; three-acts, live preview, work, scope receipt `hydrate on viewport`.
@@ -140,9 +144,9 @@ git add . && git commit -m "..." && git push    # deploy (Cloudflare rebuilds fr
 
 ## Design tokens
 Canvas #0D0C0B (60%), cards #141312 with 1px #262422 hairlines, radius 24px. Paper #F5F2EB with ink #121110 (receipt, phone screen) (30%).
-Accent warm amber #F2A33A, hover #FFB54F, text on amber #1A1205 (10%). Text #FFFFFF, secondary #CDCBCA, tertiary #8F8B86.
+Accent Menvexa gold #F5B53A (sampled from the logo V, 30 Nov 2026; was #F2A33A), hover #FFC861, text on gold #1A1205 (10%). Text #FFFFFF, secondary #CDCBCA, tertiary #8F8B86. Every hard-coded rgba(245, 181, 58, …) follows the accent; change them together.
 Legacy token names (--c-char, --c-alab, --c-ink, --c-line…) map to the dark theme so older components still work.
-Logo: new {/C} mark in the site palette (26 Nov 2026): public/img/logo-mark.svg, also favicon.ico, apple-touch-icon.png, img/logo-mark-96.png. Owner decided (26 Nov 2026) to keep the mark as {/C (no closing brace). The old neon logo-mark.png / logo-full.jpg are unused leftovers; the share image is public/img/og-image.jpg.
+Logo (30 Nov 2026): the owner's exact Menvexa logo (grey M + gold V, "MENVEXA" below), Gemini watermark removed. Do not redraw it. Files: public/img/logo-full.jpg (full 1024px), logo-mark.png/.webp (192px M crop, header/footer + PNG favicon), logo-mark-96.png, icon-512.png (JSON-LD logo), favicon.ico, apple-touch-icon.png. Old {/C} logo-mark.svg removed. Share image og-image.jpg: Menvexa mark + name, same heading.
 
 ## Milestones
 1. ✅ Scaffold, fonts, tokens, header, mobile bar, footer, routes, SEO, sitemap/robots.
@@ -165,7 +169,7 @@ Logo: new {/C} mark in the site palette (26 Nov 2026): public/img/logo-mark.svg,
 - Hero heading history: "You dream it. We engineer it." -> word-typewriter (rejected: too much motion) -> now
   "You focus on growth. We handle the code." with word-rise intro + one typing terminal line of trust quotes.
 - Typing cursor colour: amber (owner rejected crimson).
-- Logo stays {/C (no closing brace). New logo colours match the site.
+- 30 Nov 2026: renamed to Menvexa Tech Solutions; use the owner-supplied logo exactly (replaces {/C}). Keep the domain for now.
 - Slogans: header "Build now. Grow forever."; footer "If you can imagine it, we can build it."
 - Services heading reworded so it doesn't sound limited to five things: "Five core strengths. No limit to what we build."
 - Client work and "See our work" hidden until real case studies exist (FLAGS.showWork).

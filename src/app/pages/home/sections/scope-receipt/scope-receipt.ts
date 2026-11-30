@@ -74,7 +74,7 @@ const TICKER = ['Custom websites', 'AI voice agents', 'Due-date reminder callers
         <div class="paper-wrap">
           <article class="receipt" aria-labelledby="rc-title" aria-live="polite">
             <header>
-              <p id="rc-title" class="rc__brand">CUSTOM SOFTWARE DEVELOPERS</p>
+              <p id="rc-title" class="rc__brand">MENVEXA TECH SOLUTIONS</p>
               <p class="rc__meta">PROJECT SCOPE RECEIPT</p>
               <p class="rc__meta">NO. {{ ref() }} &nbsp; {{ today() }}</p>
             </header>

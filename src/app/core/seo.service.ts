@@ -44,7 +44,7 @@ export class SeoService {
       this.meta.updateTag({ property: 'og:image', content: image });
       this.meta.updateTag({ property: 'og:image:width', content: '1200' });
       this.meta.updateTag({ property: 'og:image:height', content: '630' });
-      this.meta.updateTag({ property: 'og:image:alt', content: 'Custom Software Developers: You focus on growth. We handle the code.' });
+      this.meta.updateTag({ property: 'og:image:alt', content: 'Menvexa Tech Solutions: You focus on growth. We handle the code.' });
       this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
       this.meta.updateTag({ name: 'twitter:title', content: title });
       this.meta.updateTag({ name: 'twitter:description', content: desc });
@@ -87,12 +87,18 @@ const ORG_LD = {
       '@type': 'ProfessionalService',
       '@id': SITE.siteUrl + '/#org',
       name: SITE.name,
+      alternateName: SITE.descriptor,
       url: SITE.siteUrl + '/',
-      logo: SITE.siteUrl + '/img/logo-mark-96.png',
+      logo: SITE.siteUrl + '/img/icon-512.png',
       image: SITE.siteUrl + OG_IMAGE,
       email: SITE.email,
       description: 'Custom websites, AI voice and chat agents, iOS and Android apps, ERP and billing systems, and SaaS products, built around your workflow with 100% source code ownership.',
-      areaServed: 'IN',
+      // Service-area business (no public office). Cities match the Google Business Profile service areas; keep in sync.
+      areaServed: [
+        ...['Karaikudi', 'Madurai', 'Tiruchirappalli', 'Dindigul', 'Singampunari', 'Sivaganga', 'Pudukkottai', 'Chennai', 'Coimbatore', 'Tiruppur', 'Kochi', 'Bengaluru']
+          .map((name) => ({ '@type': 'City', name })),
+        { '@type': 'State', name: 'Tamil Nadu' }, { '@type': 'State', name: 'Kerala' }, { '@type': 'Country', name: 'India' },
+      ],
       address: { '@type': 'PostalAddress', addressCountry: 'IN' },
       knowsAbout: ['Website development', 'AI voice agents', 'Mobile app development', 'ERP software', 'Billing software', 'SaaS development'],
     },
@@ -101,6 +107,7 @@ const ORG_LD = {
       '@id': SITE.siteUrl + '/#website',
       url: SITE.siteUrl + '/',
       name: SITE.name,
+      alternateName: SITE.descriptor,
       publisher: { '@id': SITE.siteUrl + '/#org' },
       inLanguage: 'en-IN',
     },

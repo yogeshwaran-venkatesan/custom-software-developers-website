@@ -13,7 +13,7 @@ export const LEGAL: Record<'privacy' | 'terms', LegalDoc> = {
   privacy: {
     title: 'Privacy policy',
     updated: '25 November 2026',
-    intro: 'This policy explains what information Custom Software Developers collects through this website and how we use it.',
+    intro: 'This policy explains what information Menvexa Tech Solutions collects through this website and how we use it.',
     sections: [
       { h: 'Information we collect', p: [
         'This website has no user accounts and no contact form that stores data on our servers. When you send us a project brief, it opens your own email or WhatsApp app and you choose whether to send it.',
@@ -52,7 +52,7 @@ export const LEGAL: Record<'privacy' | 'terms', LegalDoc> = {
         'Scope, price, timeline, payment milestones, ownership of code and support terms for any project are set out in the written proposal or agreement for that project.',
       ] },
       { h: 'Intellectual property', p: [
-        'The Custom Software Developers name, logo and website content belong to us. Seettu Pro is our product. Third-party names and trademarks belong to their owners.',
+        'The Menvexa Tech Solutions name, logo and website content belong to us. Seettu Pro is our product. Third-party names and trademarks belong to their owners.',
       ] },
       { h: 'Links to other sites', p: [
         'Links to other websites, such as WhatsApp or app stores, are provided for convenience. We are not responsible for their content or policies.',

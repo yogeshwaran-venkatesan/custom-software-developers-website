@@ -24,6 +24,13 @@ nav a, .ft__grid > div > a:not(.btn) {
 }
 .ft__mail { overflow-wrap: anywhere; }
 .ft__cta { margin-top: 10px; }
+.ft__areas {
+  margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .08);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+  h2.mono { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  a { margin: 0; }
+}
 .ft__name { margin-top: clamp(56px, 8vw, 96px); }
 .ft__legal {
   display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between;

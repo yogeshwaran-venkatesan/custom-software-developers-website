@@ -1,33 +1,36 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** {/C} mark (espresso tile, amber slash) + wordmark with W A M E S in the accent. */
+/** Menvexa M mark (owner-supplied logo, cropped) + "MENVEXA" wordmark with "TECH SOLUTIONS" beneath. */
 @Component({
   selector: 'app-brand-logo',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="logo" routerLink="/" [attr.aria-label]="'Custom Software Developers, home'">
-      <img class="mark" src="/img/logo-mark.svg" alt="" width="42" height="42" />
+    <a class="logo" routerLink="/" aria-label="Menvexa Tech Solutions, home">
+      <picture>
+        <source srcset="/img/logo-mark.webp" type="image/webp" />
+        <img class="mark" src="/img/logo-mark.png" alt="" width="44" height="44" />
+      </picture>
       <span class="txt">
-        <span class="word" [class.word--lg]="size() === 'lg'">
-          CUSTO<b>M</b> SOFT<b>WA</b>RE DEV<b>E</b>LOPER<b>S</b>
-        </span>
+        <span class="word" [class.word--lg]="size() === 'lg'"><span class="name">MENVEXA</span><span class="sub">TECH SOLUTIONS</span></span>
         @if (slogan()) { <span class="slogan">{{ slogan() }}</span> }
       </span>
     </a>
   `,
   styles: `
     .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-    .mark { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 6px 16px rgba(242, 163, 58, .25)); }
-    /* W A M E S in the accent, same as the signature line */
-    .word { white-space: nowrap; line-height: 1; font-family: var(--f-disp); font-weight: 800; font-size: 17px; letter-spacing: .08em;
-      color: #fff; }
-    @media (max-width: 480px) { .word { font-size: 13px; letter-spacing: .05em; } }
-    .word b { color: var(--c-accent); font-weight: 800; }
-    .word--lg { font-size: 22px; }
+    picture { display: contents; }
+    .mark { width: 44px; height: 44px; flex: none; border-radius: 11px; box-shadow: 0 0 0 1px #262422, 0 6px 18px rgba(245, 181, 58, .22); }
+    /* MENVEXA in the logo's gold (metallic gradient), TECH SOLUTIONS in bright silver: both stand off the dark header */
+    .word { white-space: nowrap; line-height: 1; font-family: var(--f-disp); font-weight: 800; font-size: 20px; letter-spacing: .1em; color: #fff; }
+    .name { background: linear-gradient(180deg, #ffe08a 0%, #f5b53a 55%, #d98f1c 100%); -webkit-background-clip: text; background-clip: text;
+      color: transparent; filter: drop-shadow(0 0 14px rgba(245, 181, 58, .28)); }
+    .sub { font-weight: 600; font-size: .8em; letter-spacing: .14em; color: #e9e6e1; margin-left: .25em; }
+    @media (max-width: 480px) { .word { font-size: 16px; letter-spacing: .07em; } .mark { width: 38px; height: 38px; border-radius: 9px; } }
+    .word--lg { font-size: 23px; }
     .txt { display: flex; flex-direction: column; gap: 6px; }
-    .slogan { font: 500 10.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c-dim); white-space: nowrap; }
+    .slogan { font: 500 10.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #b3aea7; white-space: nowrap; }
     @media (max-width: 480px) { .slogan { display: none; } }
   `,
 })

@@ -92,7 +92,7 @@ const WORK: WorkItem[] = [
       transition: border-color .3s, transform .4s var(--ease-out); &:hover { border-color: #3a3733; } }
     .case__vis { display: block; height: 220px; img { width: 100%; height: 100%; object-fit: cover; } }
     .case__vis--demo { position: relative; margin: 12px 12px 0; border-radius: 18px; overflow: hidden; text-decoration: none; color: #fff;
-      background: radial-gradient(80% 90% at 80% 10%, rgba(242, 163, 58, .35), transparent 60%), linear-gradient(160deg, #1f1c18, #0f0e0d);
+      background: radial-gradient(80% 90% at 80% 10%, rgba(245, 181, 58, .35), transparent 60%), linear-gradient(160deg, #1f1c18, #0f0e0d);
       border: 1px solid var(--c-border); height: 208px;
       .bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(0, 0, 0, .25);
         i { width: 8px; height: 8px; border-radius: 50%; background: #3a3733; }

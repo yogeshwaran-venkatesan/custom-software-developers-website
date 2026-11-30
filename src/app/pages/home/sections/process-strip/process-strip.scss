@@ -26,10 +26,10 @@ li.is-done .num { border-color: var(--c-accent); color: var(--c-accent-h); }
   li .tx .p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s var(--ease-out), opacity .4s; }
   li.is-on .tx .p { max-height: 80px; opacity: 1; }
   li:not(.is-on) .h3 { color: #a09c93; }
-  li.is-on .num { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); transform: scale(1.12); box-shadow: 0 10px 26px -10px rgba(242, 163, 58, .9); }
+  li.is-on .num { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); transform: scale(1.12); box-shadow: 0 10px 26px -10px rgba(245, 181, 58, .9); }
   .stage { display: block; position: relative; height: clamp(340px, 52vh, 460px); background: var(--c-char); border-radius: 24px; overflow: hidden;
     box-shadow: 0 40px 80px -40px rgba(20, 19, 17, .6);
-    background-image: radial-gradient(60% 50% at 70% 20%, rgba(242, 163, 58, .16), transparent 70%),
+    background-image: radial-gradient(60% 50% at 70% 20%, rgba(245, 181, 58, .16), transparent 70%),
       linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
     background-size: auto, 32px 32px, 32px 32px; }
 }
@@ -50,7 +50,7 @@ li.is-done .num { border-color: var(--c-accent); color: var(--c-accent-h); }
   li { border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 13px; font-size: 13px; color: #dcd9d2; } b { color: var(--c-accent); } }
 .stamp { position: absolute; right: 30px; bottom: 28px; font: 700 15px var(--f-disp); color: var(--c-on-accent); background: var(--c-accent); padding: 8px 14px; border-radius: 8px; rotate: -4deg; }
 .wf { position: relative; height: 62%; display: grid; grid-template-columns: 22% 1fr 1fr 1fr; grid-template-rows: 16% 32% 1fr; gap: 10px; }
-.b { display: block; border: 1.5px dashed rgba(242, 163, 58, .7); border-radius: 10px; background: rgba(242, 163, 58, .05); }
+.b { display: block; border: 1.5px dashed rgba(245, 181, 58, .7); border-radius: 10px; background: rgba(245, 181, 58, .05); }
 .top { grid-column: 1 / -1; } .side { grid-row: 2 / 4; } .tbl { grid-column: 2 / -1; }
 .arch { display: flex; align-items: center; gap: 10px; margin-top: 22px;
   span { padding: 9px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; font: 500 13px var(--f-mono); }

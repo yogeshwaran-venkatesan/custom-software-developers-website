@@ -24,7 +24,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     :host { display: block; }
     .ph {
       position: relative; overflow: hidden; color: #fff;
-      background: radial-gradient(55% 60% at 15% 20%, rgba(242, 163, 58, .13), transparent 70%), var(--c-char);
+      background: radial-gradient(55% 60% at 15% 20%, rgba(245, 181, 58, .13), transparent 70%), var(--c-char);
       padding: calc(var(--header-h) + clamp(56px, 8vw, 104px)) var(--pad-x) clamp(64px, 8vw, 104px);
       display: grid; gap: clamp(32px, 5vw, 64px); align-items: center;
       &::before {

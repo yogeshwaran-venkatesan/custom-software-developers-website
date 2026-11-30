@@ -39,7 +39,7 @@ legend, label { font-size: 14px; color: var(--c-muted); padding: 0; margin-botto
 textarea, input {
   width: 100%; font: inherit; font-size: 16px; color: #fff; background: #121110;
   border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; padding: 13px 15px;
-  &:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(242, 163, 58, .25); }
+  &:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(245, 181, 58, .25); }
   &::placeholder { color: #6f6c65; }
 }
 input { min-height: 50px; margin-bottom: 8px; }

@@ -58,7 +58,7 @@ const ACTS = [
       transition: border-color .5s, box-shadow .6s var(--ease-out); }
     .num { display: block; font: 800 clamp(96px, 11vw, 168px)/.85 var(--f-disp); letter-spacing: -.06em; margin: -4px 0 28px;
       color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .22); transition: color .6s, -webkit-text-stroke-color .6s; }
-    .act.is-lit { border-color: rgba(242, 163, 58, .35); box-shadow: 0 40px 80px -50px rgba(242, 163, 58, .6); }
+    .act.is-lit { border-color: rgba(245, 181, 58, .35); box-shadow: 0 40px 80px -50px rgba(245, 181, 58, .6); }
     .act.is-lit .num { color: var(--c-accent); -webkit-text-stroke-color: transparent; }
     h3 { font-size: clamp(1.35rem, 1rem + .9vw, 1.75rem); line-height: 1.15; }
     p { margin-top: 12px; color: var(--c-muted); }

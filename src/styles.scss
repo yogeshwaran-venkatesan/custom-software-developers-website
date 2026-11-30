@@ -15,10 +15,10 @@
   --c-paper: #f5f2eb;
   --c-paper-ink: #121110;
   /* 10%: warm amber accent */
-  --c-accent: #f2a33a;
-  --c-accent-h: #ffb54f;
+  --c-accent: #f5b53a;
+  --c-accent-h: #ffc861;
   --c-on-accent: #1a1205;   /* text on amber */
-  --c-accent-soft: rgba(242, 163, 58, 0.14);
+  --c-accent-soft: rgba(245, 181, 58, 0.14);
   /* text */
   --c-white: #ffffff;
   --c-muted: #cdcbca;       /* secondary silver/chrome text */
@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; }
   &:hover { transform: translateY(-2px); }
   &--accent {
     background: var(--c-accent); color: var(--c-on-accent);
-    box-shadow: 0 10px 30px -12px rgba(242, 163, 58, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 30px -12px rgba(245, 181, 58, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     &:hover { background: var(--c-accent-h); }
   }
   &--ghost { border-color: rgba(255, 255, 255, 0.22); color: var(--c-white); background: transparent;

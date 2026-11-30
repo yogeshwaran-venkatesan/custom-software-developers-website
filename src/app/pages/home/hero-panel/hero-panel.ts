@@ -157,7 +157,7 @@ const TABS: Tab[] = [
 
     .res { position: absolute; right: 0; bottom: 0; width: 56%; min-height: 250px; padding: 22px; border-radius: 26px; z-index: 2;
       background: linear-gradient(180deg, #1c1b19, #141312); border: 1px solid #33302c; color: #fff;
-      box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .9), 0 30px 80px -40px rgba(242, 163, 58, .5);
+      box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .9), 0 30px 80px -40px rgba(245, 181, 58, .5);
       animation: card-in .55s var(--ease-out) both; }
     @keyframes card-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
     .res__h { display: flex; align-items: center; justify-content: space-between; gap: 12px;
