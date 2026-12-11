@@ -25,7 +25,7 @@
 ## What it is
 The marketing site for **Custom Software Developers**: custom websites, AI apps and voice agents, iOS/Android apps, ERP/billing web apps and SaaS.
 Brand: **Menvexa Tech Solutions** (renamed 30 Nov 2026 from "Custom Software Developers", which stays as the descriptor / JSON-LD alternateName and the W A M E S signature line). Domain stays customsoftwaredevelopers.in for now (menvexa domain + 301 later). Enquiries via the contact page (Live Project Scope Receipt), email **menvexatechsolutions@gmail.com** (old: customsoftwaredevlopers@gmail.com)
-and WhatsApp (hidden until a number is set).
+and WhatsApp (+91 93427 29137, set 11 Dec 2026).
 
 ## Stack
 - Angular 22: standalone components, OnPush, signals, zoneless, lazy-loaded routes, incremental hydration.
@@ -39,7 +39,7 @@ and WhatsApp (hidden until a number is set).
 ```
 src/styles.scss                    design tokens (:root), base, .btn (--accent/--ghost/--wa/--sm), .card-dark, .section, .h-sec
 src/app/core/site.config.ts        SITE (name, descriptor, shortTagline, slogan, footerSlogan, email, whatsappNumber, registration, siteUrl), FLAGS (showWork),
-                                   MAIN_NAV (Home first, exact-match active state; footer Company list skips Home and Services), PRODUCT_LINK (Seettu Pro, footer only), services, legal links. Edit brand/contact data HERE only.
+                                   MAIN_NAV (Home first, exact-match active state; footer Company list skips Home and Services), PRODUCT_LINK (Seettu Pro: main nav + footer), SEETTU (seettupro.in links), services, legal links. Edit brand/contact data HERE only.
 src/app/core/seo.service.ts        title/description, canonical, robots, OG/Twitter (og-image.jpg), JSON-LD per route (from route data)
 src/app/core/services.data.ts      the 5 services (letter, name, short, path, headline, summary, connects, deliverables, stack)
 src/app/core/motion.service.ts     lazy GSAP + ScrollTrigger + Lenis (browser only); reduced motion (OS setting only) = no Lenis
@@ -77,7 +77,10 @@ src/app/pages/home/                hero: toned-down photo bg, kicker pill, "You 
                    warning when tighter than the target, 100% SOURCE CODE OWNERSHIP: INCLUDED). Export: WhatsApp (if number set) / email.
                    Also used on /contact (ticker hidden). Module week ranges in MODULES: owner to confirm.
   sections/process-strip/  pinned 4-step scrollytelling, now used on /process only.
-  sections/products/       Seettu Pro showcase, used on /products/seettu-pro only.
+  sections/products/       Seettu Pro showcase, used on /products/seettu-pro only. Pictures: public/img/seettu-pro-member|owner (3 phones,
+                           1800x1384, real demo-shop screens) and seettu-pro-desktop (shop computer). Page adds prices + SoftwareApplication JSON-LD.
+                           Wording rules (from the Seettu Pro project): "record-keeping software", each shop runs its own scheme, no
+                           jewellery/gold/chit wording, members use any phone browser. Prices must match seettupro.in (PLANS in seettu-page.ts).
   (unused now: hero-scene/ (Three.js), quote-builder/, shared/hollow-name/ — safe to delete)
 src/app/shared/page-hero/, cta-band/, faq/  inner-page building blocks (dark theme)
 src/app/pages/...                  services, service-detail (W A M E S + saas), city (local SEO), work, seettu, process, about, contact, legal, not-found
@@ -190,10 +193,10 @@ Logo (30 Nov 2026): the owner's exact Menvexa logo (grey M + gold V, "MENVEXA" b
 ## Open items
 - Confirm the receipt's indicative week ranges (scope-receipt.ts MODULES).
 - Delete unused components (hero-scene, quote-builder, hollow-name) and, if Three.js is no longer used, remove `three` from package.json.
-- WhatsApp number: owner is getting a new business SIM; then set `SITE.whatsappNumber` (digits with country code, e.g. 91XXXXXXXXXX) and update the Google Business Profile phone too. Buttons stay hidden until set.
+- Google Business Profile still shows the OLD phone (+91 97871 76023): owner to change it to +91 93427 29137 (site already uses the new one).
 - Real projects for the Work section.
 - Legal pages: plain-language drafts dated 25 Nov 2026; get them reviewed.
 - Hero panel SaaS sample KPIs (Customers 128 / Active plans 96) could be mistaken for company stats: owner to decide whether to
   relabel as demo data or replace with non-numeric content.
 - PageSpeed "Agentic Browsing" desktop 1/2: check the failing audit.
-- Google Business Profile: finish profile after verification; update phone when the new SIM arrives.
+- Google Business Profile: finish profile (phone, services, photos, posts).

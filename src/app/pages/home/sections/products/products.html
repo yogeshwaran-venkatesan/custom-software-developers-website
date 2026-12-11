@@ -6,8 +6,8 @@
       <h2 id="pd-title">Seettu Pro<i class="sq"></i></h2>
     </div>
     <p class="pd__lead">
-      The savings-scheme app for shops that run Deepavali and festival seettu. Members track and pay their monthly
-      card on their phone; the shop runs every scheme from the counter computer. Built and run by us.
+      Savings scheme and seettu record software for shops. Members see their monthly card in any phone browser;
+      the shop keeps every record on the phone and the counter computer. Built and looked after by us.
     </p>
   </div>
   }
@@ -31,45 +31,23 @@
   <!-- Desktop: shop counter dashboard -->
   <div class="desk">
     <div class="desk__copy">
-      <p class="pd__k">Shop counter dashboard</p>
-      <h3>Run every scheme from one screen.</h3>
-      <p>Collections, overdue members, receipts and handovers in one place. Staff sign in on the counter computer by scanning a QR code with their phone, no passwords to share.</p>
+      <p class="pd__k">On the shop computer</p>
+      <h3>Every scheme's records on one screen.</h3>
+      <p>Collections, overdue members, UPI payments to check and handovers in one place. Staff sign in on the counter computer by scanning a QR code with their phone, no passwords to share.</p>
       <ul>
         <li>Today's collections and pending dues</li>
         <li>Scan a member's card QR to open it instantly</li>
-        <li>Receipts and reminders in Tamil or English</li>
+        <li>WhatsApp bills and reminders in Tamil or English</li>
       </ul>
     </div>
 
-    <div class="laptop" role="img" aria-label="Illustration of the Seettu Pro shop dashboard showing collections and member dues">
+    <div class="laptop">
       <div class="laptop__scr">
-        <div class="db">
-          <aside class="db__side" aria-hidden="true">
-            <b>Seettu Pro</b>
-            <span class="on">Dashboard</span><span>Schemes</span><span>Members</span><span>Collections</span><span>Handover</span><span>Settings</span>
-          </aside>
-          <div class="db__main">
-            <div class="db__top"><b>Lakshmi Stores</b><span>Deepavali 2027 · 12 months</span></div>
-            <div class="db__kpis">
-              <div><span>Collected today</span><b>₹18,500</b></div>
-              <div><span>This month</span><b>₹2,41,000</b></div>
-              <div><span>Overdue members</span><b class="red">14</b></div>
-              <div><span>Active cards</span><b>486</b></div>
-            </div>
-            <table>
-              <thead><tr><th>Member</th><th>Card</th><th>Paid</th><th>Status</th></tr></thead>
-              <tbody>
-                @for (d of dues; track d.card) {
-                  <tr>
-                    <td>{{ d.name }}</td><td class="mono-c">{{ d.card }}</td>
-                    <td><span class="bar"><i [style.width.%]="d.paid / 12 * 100"></i></span> {{ d.paid }}/12</td>
-                    <td><span class="tag" [class.tag--late]="d.late">{{ d.due }}</span></td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <picture>
+          <source srcset="/img/seettu-pro-desktop.webp" type="image/webp" />
+          <img class="laptop__img" src="/img/seettu-pro-desktop.jpg" width="1600" height="900" loading="lazy"
+            alt="Seettu Pro on the shop computer: this month's collections, members to check, overdue members and the menu for schemes, verify, handover and all members" />
+        </picture>
       </div>
       <div class="laptop__base" aria-hidden="true"></div>
     </div>
@@ -88,7 +66,7 @@
           </picture>
         }
       </div>
-      <p class="story__count mono">{{ (feat() + 1).toString().padStart(2, '0') }} / {{ features.length.toString().padStart(2, '0') }} · {{ focus().img === 'seettu-pro-owner' ? 'Shop owner app' : 'Member app' }}</p>
+      <p class="story__count mono">{{ (feat() + 1).toString().padStart(2, '0') }} / {{ features.length.toString().padStart(2, '0') }} · {{ focus().img === 'seettu-pro-owner' ? 'Shop owner' : 'Member' }}</p>
     </div>
     <ul class="feat story__list">
       @for (f of features; track f.title; let i = $index) {
@@ -98,11 +76,11 @@
   </div>
 
   <div class="pd__cta">
-    <p>Two ways to get it: join the shared <b>Seettu Pro</b> app on a monthly plan, or get your own app with your shop's name and logo.</p>
+    <p>Start on <b>seettupro.in</b> with 30 days free, from ₹299 a month after that. Larger shops can also ask for their own branded app.</p>
     <div class="row">
-      <a class="btn btn--accent" [href]="demoMail">Book a Seettu Pro demo</a>
-      <a class="btn btn--ghost" routerLink="/contact">Ask about pricing</a>
+      <a class="btn btn--accent" [href]="seettu.signup" target="_blank" rel="noopener">Start 30 days free</a>
+      <a class="btn btn--ghost" [href]="wa ?? demoMail" [attr.target]="wa ? '_blank' : null" rel="noopener">{{ wa ? 'Book a demo on WhatsApp' : 'Book a demo' }}</a>
     </div>
   </div>
-  <p class="pd__note">Dashboard shown with sample data.</p>
+  <p class="pd__note">Screens shown with the demo shop's sample data.</p>
 </section>

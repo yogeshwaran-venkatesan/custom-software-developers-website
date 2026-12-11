@@ -1,41 +1,35 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { MotionService } from '../../../../core/motion.service';
-import { RouterLink } from '@angular/router';
-import { SITE } from '../../../../core/site.config';
+
+import { SITE, SEETTU, whatsappUrl } from '../../../../core/site.config';
 
 /** img: which showcase image; fx/fy: centre of the phone to zoom into (fraction of the image). */
 const FEATURES = [
-  { img: 'seettu-pro-member', fx: 0.5, fy: 0.62, title: 'Every month at a glance', body: 'Members see paid, overdue and upcoming months on one card, with balance and next due date.' },
-  { img: 'seettu-pro-member', fx: 0.5, fy: 0.72, title: 'Pay by UPI', body: 'Members pay from the app and the shop sees it on the counter dashboard right away.' },
-  { img: 'seettu-pro-member', fx: 0.82, fy: 0.5, title: 'Tamil and English', body: 'The whole app switches language in one tap, for members and staff.' },
-  { img: 'seettu-pro-member', fx: 0.5, fy: 0.3, title: 'Safe handover', body: 'A private handover code and a QR card at the counter make sure goods go to the right member.' },
-  { img: 'seettu-pro-owner', fx: 0.18, fy: 0.45, title: 'Rules your way', body: 'Grace days, late fees and on-time bonuses are set per scheme by the shop owner.' },
-  { img: 'seettu-pro-owner', fx: 0.5, fy: 0.6, title: 'Verify and remind in one tap', body: 'Owners approve UPI payments as they arrive and send a reminder to every overdue member with one button.' },
+  { img: 'seettu-pro-member', fx: 0.5, fy: 0.46, title: 'Every month at a glance', body: 'Members see paid, overdue and upcoming months on one card, with the balance and next due date, in any phone browser.' },
+  { img: 'seettu-pro-member', fx: 0.5, fy: 0.58, title: 'Pay the shop by UPI or cash', body: 'Members pay the shop directly, to the shop\'s own UPI ID or at the counter. Seettu Pro only keeps the record.' },
+  { img: 'seettu-pro-member', fx: 0.82, fy: 0.36, title: 'Tamil and English', body: 'Every screen works in English and Tamil, and each person chooses their own language.' },
+  { img: 'seettu-pro-member', fx: 0.5, fy: 0.25, title: 'Safe handover', body: 'A private handover code makes sure the goods at the end of the scheme go to the right member.' },
+  { img: 'seettu-pro-owner', fx: 0.82, fy: 0.43, title: 'Schemes your way', body: 'Monthly or weekly, any number of months, the same or a different amount each month, grace days and due dates set per scheme.' },
+  { img: 'seettu-pro-owner', fx: 0.18, fy: 0.3, title: 'Check UPI, remind, send bills', body: 'Owners check each UPI payment against the shop\'s bank app, remind overdue members and send a WhatsApp bill for every payment.' },
 ];
 
 const SHOTS = [
   {
-    id: 'member', label: 'Member app', img: 'seettu-pro-member',
-    caption: 'Member app · Android · English and Tamil',
-    alt: 'Seettu Pro member app on three phones: the My cards list, a Deepavali 2027 card with monthly payment status and handover code, and the same list in Tamil',
+    id: 'member', label: 'Member', img: 'seettu-pro-member',
+    caption: 'Member screens · any phone browser · English and Tamil',
+    alt: 'Seettu Pro member screens on three phones: the My cards list, a Deepavali 2027 card with monthly payment status and handover code, and the same list in Tamil',
   },
   {
-    id: 'owner', label: 'Shop owner app', img: 'seettu-pro-owner',
-    caption: 'Shop owner app · live collections, UPI verification, handover and reminders',
-    alt: 'Seettu Pro shop owner app on three phones: the schemes list, a dashboard of this month\'s collections with verify UPI, handover and remind overdue buttons, and a member list with monthly payment status',
+    id: 'owner', label: 'Shop owner', img: 'seettu-pro-owner',
+    caption: 'Shop owner screens · UPI payment check, collections, overdue reminders and new schemes',
+    alt: 'Seettu Pro shop owner screens on three phones: UPI payments to check, the home screen with this month\'s collections and verify UPI, handover and remind overdue buttons, and the new scheme form',
   },
 ] as const;
 
-const DUES = [
-  { name: 'Lakshmi A.', card: 'DE27-001', paid: 4, due: 'Overdue 3', late: true },
-  { name: 'Murugan S.', card: 'DE27-014', paid: 7, due: 'Up to date', late: false },
-  { name: 'Revathi K.', card: 'WG27-009', paid: 6, due: 'Due 2 Dec', late: false },
-  { name: 'Selvam P.', card: 'DE27-022', paid: 5, due: 'Overdue 1', late: true },
-];
 
 @Component({
   selector: 'app-products',
-  imports: [RouterLink],
+  imports: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products.html',
   styleUrl: './products.scss',
@@ -68,7 +62,8 @@ export class Products {
   protected readonly shots = SHOTS;
   protected readonly view = signal<'member' | 'owner'>('member');
   protected readonly shot = computed(() => SHOTS.find((s) => s.id === this.view())!);
-  protected readonly dues = DUES;
+  protected readonly seettu = SEETTU;
+  protected readonly wa = whatsappUrl('Hi, I run a shop with a savings scheme and would like a demo of Seettu Pro.');
   protected readonly demoMail =
     `mailto:${SITE.email}?subject=${encodeURIComponent('Seettu Pro demo')}&body=${encodeURIComponent('Hi, I run a shop with a savings scheme and would like a demo of Seettu Pro.\n\nShop name:\nCity:\nNumber of members (approx.):')}`;
 }

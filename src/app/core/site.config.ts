@@ -13,7 +13,7 @@ export const SITE = {
    * WhatsApp number in international format, digits only (e.g. '919876543210').
    * While empty, WhatsApp buttons are hidden everywhere.
    */
-  whatsappNumber: '',
+  whatsappNumber: '919342729137',
   registration: 'Registered MSME (Udyam)',
   siteUrl: 'https://customsoftwaredevelopers.in',
 } as const;
@@ -37,11 +37,18 @@ export const MAIN_NAV: NavLink[] = [
   ...(FLAGS.showWork ? [{ label: 'Work', path: '/work' }] : []),
   { label: 'Process', path: '/process' },
   { label: 'About', path: '/about' },
+  { label: 'Seettu Pro', path: '/products/seettu-pro' },
   { label: 'Contact', path: '/contact' },
 ];
 
-/** Our own product, linked from the footer (not part of the main nav). */
+/** Our own product: in the main nav and the footer. */
 export const PRODUCT_LINK: NavLink = { label: 'Seettu Pro (our product)', path: '/products/seettu-pro' };
+
+/** Seettu Pro's own website (seettupro.in). Shop sign-up opens there. */
+export const SEETTU = {
+  url: 'https://seettupro.in',
+  signup: 'https://seettupro.in/register-shop',
+} as const;
 
 export interface ServiceLink extends NavLink {
   letter: 'W' | 'A' | 'M' | 'E' | 'S';

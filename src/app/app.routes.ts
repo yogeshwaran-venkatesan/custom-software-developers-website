@@ -42,8 +42,8 @@ export const routes: Routes = [
     data: { kicker: 'Live demos', heading: 'Try what we build', description: 'Interactive demos of custom software we build: barcode billing and inventory ERP, an AI voice payment-reminder agent, and mobile and web app portals.' },
   },
   {
-    path: 'products/seettu-pro', loadComponent: () => import('./pages/seettu/seettu-page').then((m) => m.SeettuPage), title: 'Seettu Pro: Savings-Scheme App for Shops | Menvexa Tech Solutions',
-    data: { kicker: 'Our product', heading: 'Seettu Pro, the savings-scheme app for shops', intro: 'Members track and pay their Deepavali and festival seettu cards on their phone, in Tamil or English. The shop runs every scheme from the counter dashboard.', description: 'Seettu Pro: savings-scheme (seettu) app for shops, with a member mobile app, UPI payments, Tamil and English, and a shop counter dashboard.' },
+    path: 'products/seettu-pro', loadComponent: () => import('./pages/seettu/seettu-page').then((m) => m.SeettuPage), title: 'Seettu Pro: Savings Scheme & Seettu Record Software for Shops | Menvexa Tech Solutions',
+    data: { kicker: 'Our product', heading: 'Seettu Pro: savings scheme and seettu record software for shops', intro: 'Keep every member\'s card, monthly payment, receipt and overdue month on the phone and the shop computer, in English and Tamil.', description: 'Seettu Pro is record-keeping software for shops that run monthly and festival savings schemes (seettu): member cards, receipts, UPI payment checks, overdue lists and WhatsApp bills, in English and Tamil. From ₹299 a month, 30 days free. Visit seettupro.in.' },
   },
   {
     path: 'process', loadComponent: () => import('./pages/process/process-page').then((m) => m.ProcessPage), title: 'How We Work | Menvexa Tech Solutions',
